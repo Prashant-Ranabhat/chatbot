@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <div class="js-input-counter"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js">
+    </script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      function resetButton() {
+        return(
+          <>
+            <button>Reset</button>
+          </>
+        );
+      }
+
+
+      function Counter({ count, setCount }) {
+          
+          function increaseCount() {
+            setCount(count + 1);
+          }
+
+
+        return(
+          <>
+            <button 
+              onClick={increaseCount}
+            >
+              Clicked {count} {count === 1 ? 'time' : 'times'}
+            </button>
+          </>
+        );
+      }
+
+
+      function App() {
+        const [count, setCount] = React.useState(0);
+
+        function resetButton() {
+          setCount(0);
+        }
+
+        return (
+          <>
+            <Counter
+              count={count}
+              setCount={setCount}
+            />
+            <Counter
+              count={count}
+              setCount={setCount}
+            />
+            <button onClick={resetButton}>
+              Reset
+            </button>
+          </>
+        );
+      }
+
+
+
+      function InputDisplay() {
+        const [ name, saveName ] = React.useState('');
+
+        function DisplayName(event) {
+          saveName(event.target.value);
+        }
+
+        function Reset() {
+          saveName('');
+        }
+
+        function SetExample() {
+          saveName('Prashant')
+        }
+
+        return(
+          <>
+            <input 
+              placeholder="Type a name here"
+              onChange={DisplayName}
+              value={name}
+            />
+            <button onClick={Reset}>
+              Reset
+            </button>
+            <button onClick={SetExample}>
+              Example
+            </button>
+            <p>Hello {name}</p>
+          </>
+        );
+      }
+
+      const exercise3 = document.querySelector('.js-container');
+      const inputCounter = document.querySelector('.js-input-counter');
+
+      ReactDOM.createRoot(inputCounter).render(<InputDisplay />);
+
+    </script>
+  </body>
+</html>

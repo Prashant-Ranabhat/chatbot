@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <div class="js-practice"></div>
+    <div class="js-chatbot"></div>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js">
+    </script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      /*
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render('Welcome to SuperSimpleDev React Course');
+      */
+
+      const exercise = document.querySelector('.js-practice');
+
+      const paragraph = <p>Current Time: {dayjs().format('HH:mm:ss')}</p>;
+      const root = ReactDOM.createRoot(exercise);
+      root.render(paragraph);
+
+      setInterval(() => {
+        const paragraph = <p>Current Time: {dayjs().format('HH:mm:ss')}</p>;
+        root.render(paragraph);
+      }, 1000);
+
+      const chatbotApp = document.querySelector('.js-chatbot');
+
+
+      function LoginForm() {
+        return (
+          <>
+            <div>
+              <input placeholder="Email" />
+            </div>
+            <div>
+              <input placeholder="Password" type="password" />
+            </div>
+            <button>Log in</button>
+            <button>Sign up</button>
+          </>
+        );
+      }
+
+      function ProductDetails({ product, price, discountPrice }) {
+        return (
+        <>
+          <p>{product}</p>
+          {!discountPrice && <p>Price: ${price}</p>}
+          {discountPrice && <p><del>Price: ${price}</del></p>}
+          {discountPrice && <p>Discount Price: ${discountPrice}</p>}
+          <button>Add to Cart</button>
+        </>
+
+        
+        
+      )};
+
+      function App() {
+        return (
+          <>
+            <p>
+              Hello, welcome to my website
+            </p>
+            <LoginForm />
+            <ProductDetails 
+              product="Cotton socks" 
+              price="10.90"
+              discountPrice="5.45"
+            />
+            <ProductDetails 
+              product="Tennis balls"
+              price="6.00"
+              discountPrice="4.55"
+            />
+            <ProductDetails 
+              product="Plain T-Shirt"
+              price="7.99"
+            />
+          </>
+        );
+      }
+
+
+      ReactDOM.createRoot(chatbotApp).render(<App />);
+
+    </script>
+  </body>
+</html>

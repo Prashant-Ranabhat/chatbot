@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <title>Buttons</title>
+
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <div class="js-clock-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+
+      function ClickButton({ clicked, setClicked, buttonRef }) {
+
+        function increaseCount() {
+          setClicked(clicked + 1);
+        }
+
+          return(
+            <>
+              <button
+              onClick={increaseCount}
+              ref={buttonRef}
+            >
+              Clicked {clicked} {clicked === 1 ? 'time' : 'times'}
+            </button>
+            </>
+          );
+        }
+
+
+      function App() {
+
+        const [clicked, setClicked] = React.useState(0);
+
+        const buttonRef = React.useRef();
+
+        function ResetButton() {
+          setClicked(0);
+        }
+
+        function autoClick() {
+          setInterval(() => {
+            const buttonElem = buttonRef.current;
+            if(buttonElem) {
+              buttonElem.click();
+            }
+          }, 1000);
+        }
+
+
+        return(
+          <>
+            <ClickButton 
+              clicked={clicked}
+              setClicked={setClicked}
+              buttonRef={buttonRef}
+            />
+            <button onClick={ResetButton}>
+              Reset
+            </button>
+            <button onClick={autoClick}>
+              Auto Click
+            </button>
+          </>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
